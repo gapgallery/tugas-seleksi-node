@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Store - Pembelian</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Admin Dashboard - Input Pembelian</h2>
+    
+    <div class="card p-4 shadow-sm mb-5">
+        <form action="/beli" method="POST" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Pilih Produk</label>
+                <select name="produk_id" class="form-select">
+                    <% data.filter((v,i,a) => a.findIndex(t => t.id === v.id) === i).forEach(p => { %>
+                        <option value="<%= p.id %>"><%= p.nama %> - Rp<%= p.harga %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Jumlah</label>
+                <input type="number" name="jumlah" class="form-control" required>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Input Beli</button>
+            </div>
+        </form>
+    </div>
+
+    <h4>Riwayat Pembelian</h4>
+    <table class="table table-striped table-hover shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Produk</th>
+                <th>Qty</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% data.filter(d => d.beli_id).forEach(item => { %>
+            <tr>
+                <td><%= item.nama %></td>
+                <td><%= item.jumlah %></td>
+                <td><span class="badge <%= item.status === 'CANCELLED' ? 'bg-danger' : 'bg-warning' %>"><%= item.status %></span></td>
+                <td>
+                    <% if(item.status !== 'CANCELLED') { %>
+                    <form action="/cancel/<%= item.beli_id %>" method="POST">
+                        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </form>
+                    <% } %>
+                </td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
